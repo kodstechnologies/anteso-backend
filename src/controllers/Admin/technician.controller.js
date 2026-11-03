@@ -1521,6 +1521,7 @@ const addExpenseByTechnicianAndTripId = asyncHandler(async (req, res) => {
 
 const addTripExpense = asyncHandler(async (req, res) => {
     const { tripId, technicianId } = req.params;
+    console.log(tripId,technicianId,"trip id tech id")
     const { requiredAmount, typeOfExpense, date, remarks } = req.body;
     const file = req.file;
 
