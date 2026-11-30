@@ -1989,22 +1989,11 @@ const getDealerManufacturerBranches = asyncHandler(async (req, res) => {
 const getHospitalsByLeadOwnerBranches = asyncHandler(async (req, res) => {
   try {
     const leadOwnerId = String(req.query.leadOwnerId || "").trim();
-    const branchNames = String(req.query.branchNames || "")
-      .split(",")
-      .map((name) => name.trim())
-      .filter(Boolean)
-      .map((name) => normalizeBranchName(name));
 
     if (!leadOwnerId) {
       return res.status(400).json({
         success: false,
         message: "leadOwnerId is required",
-      });
-    }
-    if (!branchNames.length) {
-      return res.status(400).json({
-        success: false,
-        message: "At least one branchName is required",
       });
     }
 
@@ -2014,18 +2003,13 @@ const getHospitalsByLeadOwnerBranches = asyncHandler(async (req, res) => {
 
     const orders = await Order.find(
       { leadOwner: { $in: leadOwnerValues } },
-      { _id: 1, branchName: 1, srfNumber: 1 }
+      { _id: 1 }
     )
       .sort({ createdAt: -1 })
       .lean();
 
-    const selectedBranches = new Set(branchNames.map(normalizeBranchName));
-    const matchedOrders = orders.filter((order) =>
-      selectedBranches.has(normalizeBranchName(order.branchName))
-    );
-
     const hospitals = [];
-    for (const order of matchedOrders) {
+    for (const order of orders) {
       const details = await fetchOrderInvoicePayload(order._id);
       if (details) hospitals.push(details);
     }

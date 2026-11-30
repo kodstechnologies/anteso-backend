@@ -372,9 +372,19 @@ const getTools = asyncHandler(async (req, res) => {
         // 3️⃣ Find tools assigned to this engineer
         const tools = await Tools.find({ technician: qaEngineer._id })
             .select(
-                "toolId SrNo nomenclature manufacturer model range calibrationCertificateNo calibrationValidTill certificate toolStatus submitDate"
+                "toolId SrNo nomenclature manufacturer model range calibrationCertificateNo calibrationValidTill applicableMachines certificate toolStatus submitDate"
             )
             .lean();
+
+        // Keep only tools applicable to this service's machine type
+        const machineType = String(service.machineType || "").trim().toLowerCase();
+        const machineFilteredTools = machineType
+            ? tools.filter((t) =>
+                  (t.applicableMachines || []).some(
+                      (m) => String(m).trim().toLowerCase() === machineType
+                  )
+              )
+            : tools;
 
         // 4️⃣ Build and return structured response
         return res.status(200).json({
@@ -392,7 +402,7 @@ const getTools = asyncHandler(async (req, res) => {
                     machineModel: service.machineModel || "N/A",
                     serialNumber: service.serialNumber || "N/A",
                 },
-                toolsAssigned: tools.length > 0 ? tools : [],
+                toolsAssigned: machineFilteredTools.length > 0 ? machineFilteredTools : [],
             },
         });
     } catch (error) {

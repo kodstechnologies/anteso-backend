@@ -10,9 +10,6 @@ const Table1RowSchema = new mongoose.Schema({
 // Table 2 Row Schema — strict: false so dynamic mA column keys (from the form) persist alongside defaults
 const Table2RowSchema = new mongoose.Schema({
     setKV: { type: String, default: '', trim: true },
-    ma10: { type: String, default: '', trim: true },
-    ma100: { type: String, default: '', trim: true },
-    ma200: { type: String, default: '', trim: true },
     avgKvp: { type: String, default: '', trim: true },
     remarks: { type: String, default: '', trim: true },
     deviation: { type: String, default: '', trim: true },
