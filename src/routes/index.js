@@ -9,7 +9,7 @@ router.get('/health', (req, res) => {
     const dbStatus = getDbStatus();
     res.status(dbStatus.connected ? 200 : 503).json({
         success: dbStatus.connected,
-        message: dbStatus.connected ? 'API is healthy' : 'Database is unavailable',
+        message: dbStatus.connected ? 'API is heaalthy' : 'Database is unavailable',
         db: dbStatus,
     });
 });
