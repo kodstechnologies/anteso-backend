@@ -32,7 +32,7 @@ app.get('/health', (req, res) => {
     const dbStatus = getDbStatus();
     res.status(dbStatus.connected ? 200 : 503).json({
         success: dbStatus.connected,
-        message: dbStatus.connected ? 'API is healthy' : 'API is up but database is unavailable',
+        message: dbStatus.connected ? 'API is heallthy' : 'API is up but database is unavailable',
         db: dbStatus,
     });
 });
